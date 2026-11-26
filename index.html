@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقييم تجربتك | مركز الخالد للعلاج الطبيعي - د. هدير أحمد أنور</title>
+  
+  <!-- تحميل خط Cairo العربي العصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- تحميل Tailwind CSS للتنسيق السريع والمتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* متغيرات الألوان المستوحاة من هوية مركز الخالد للعلاج الطبيعي */
+    :root {
+      --green-dark: #064e3b;
+      --green-mid: #0f766e;
+      --teal-accent: #14b8a6;
+      --gold-accent: #eab308;
+      --gold-warm: #f59e0b;
+      --gold-dark: #b45309;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #e6f4f1 0%, #f8fafc 45%, #fef9e7 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* تأثيرات بطاقة التقييم الرئيسية */
+    .clinic-card {
+      background: #ffffff;
+      box-shadow: 0 24px 60px -12px rgba(6, 78, 59, 0.14), 0 8px 24px -6px rgba(15, 118, 110, 0.08);
+      border: 1px solid rgba(20, 184, 166, 0.2);
+    }
+
+    /* تأثير النجوم التفاعلية */
+    .star-btn {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, filter 0.2s ease;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.22);
+    }
+
+    .star-btn.active {
+      color: var(--gold-accent);
+      filter: drop-shadow(0 4px 10px rgba(234, 179, 8, 0.4));
+      transform: scale(1.1);
+    }
+
+    /* تأثير أزرار الخدمات (Chips) */
+    .service-chip {
+      transition: all 0.22s ease;
+      border: 1.5px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+
+    .service-chip:hover {
+      border-color: var(--teal-accent);
+      background-color: #f0fdfa;
+      transform: translateY(-1px);
+    }
+
+    .service-chip.selected {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      border-color: var(--green-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.22);
+    }
+
+    /* حركة ناعمة عند الانتقال لشاشة الشكر */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+
+    /* شارة اسم الدكتورة بتأثير معدني ذهبي ناعم */
+    .doctor-badge {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+    }
+  </style>
+</head>
+<body class="py-6 px-3 sm:py-10 sm:px-6 flex items-center justify-center">
+
+  <!-- الحاوية الرئيسية للصفحة -->
+  <main class="w-full max-w-xl clinic-card rounded-3xl overflow-hidden">
+
+    <!-- قسم الهيدر واللوجو واسم الدكتورة -->
+    <header class="relative bg-gradient-to-b from-white via-[#f7fcfa] to-[#eef8f5] pt-7 pb-6 px-5 sm:px-8 text-center border-b border-teal-100">
+      <!-- شريط علوي زخرفي بألوان الهوية -->
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#064e3b] via-[#14b8a6] to-[#eab308]"></div>
+
+      <!-- شعار مركز الخالد للعلاج الطبيعي (SVG مطابق للصورة) -->
+      <div class="flex flex-col items-center justify-center mb-4">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          
+          <!-- أيقونة اللوجو: القوسان المتداخلان + الشخص + أوراق الشجر + العمود الفقري -->
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-sm flex-shrink-0" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار مركز الخالد للعلاج الطبيعي">
+            <defs>
+              <linearGradient id="darkGreenGrad" x1="15" y1="20" x2="95" y2="135" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#065f46" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+              <linearGradient id="tealGrad" x1="70" y1="25" x2="145" y2="135" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#14b8a6" />
+                <stop offset="100%" stop-color="#0f766e" />
+              </linearGradient>
+              <linearGradient id="goldPersonGrad" x1="55" y1="30" x2="95" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#eab308" />
+              </linearGradient>
+            </defs>
+
+            <!-- القوس الأيمن الفيروزي المحيط -->
+            <path d="M114 26C132 39 144 60 144 84C144 118 116 144 82 144C71 144 61 141 52 136C61 134 71 131 80 131C108 131 130 110 130 83C130 63 120 46 105 36L114 26Z" fill="url(#tealGrad)" />
+
+            <!-- القوس الأيسر الأخضر الداكن الممتد لأسفل -->
+            <path d="M35 32C21 46 13 65 13 86C13 102 18 116 27 127L38 118C31 109 27 98 27 86C27 68 34 52 46 41L35 32Z" fill="url(#darkGreenGrad)" />
+
+            <!-- ورقة الشجر العلوية اليسرى (أخضر داكن) -->
+            <path d="M36 28C48 25 60 31 64 42C52 44 40 39 36 28Z" fill="#065f46" />
+
+            <!-- ورقة الشجر العلوية اليمنى (أخضر داكن) -->
+            <path d="M123 19C108 16 94 23 89 35C103 37 117 31 123 19Z" fill="#065f46" />
+
+            <!-- رأس الشخص (أخضر داكن) -->
+            <circle cx="77" cy="41" r="8.5" fill="#064e3b" />
+
+            <!-- جسم الشخص وذراعاه الممتدتان باللون الذهبي الدافئ -->
+            <path d="M47 46C58 55 67 66 68 81C69 95 62 110 49 121C62 116 74 105 80 91C84 78 86 62 99 47C103 42 108 38 114 35C101 36 91 42 84 52C79 59 76 63 72 60C65 55 57 49 47 46Z" fill="url(#goldPersonGrad)" />
+
+            <!-- المسار الأخضر الداكن المتقاطع أسفل القوس -->
+            <path d="M18 142C44 141 69 128 84 103C89 94 93 83 96 72C88 86 79 100 66 111C51 124 34 130 16 131L18 142Z" fill="url(#darkGreenGrad)" />
+
+            <!-- رمز العمود الفقري المنحني (نقاط مزدوجة بالأخضر والذهبي) -->
+            <g transform="translate(2, 2)">
+              <!-- العمود الأيسر من الفقرات (أخضر) -->
+              <circle cx="105" cy="54" r="2.3" fill="#065f46" />
+              <circle cx="102" cy="61" r="2.5" fill="#065f46" />
+              <circle cx="100" cy="68" r="2.7" fill="#065f46" />
+              <circle cx="100" cy="76" r="2.8" fill="#065f46" />
+              <circle cx="102" cy="84" r="2.8" fill="#065f46" />
+              <circle cx="105" cy="92" r="2.7" fill="#065f46" />
+              <circle cx="107" cy="100" r="2.5" fill="#065f46" />
+              <circle cx="106" cy="108" r="2.3" fill="#065f46" />
+              <circle cx="103" cy="115" r="2.0" fill="#065f46" />
+
+              <!-- العمود الأيمن من الفقرات (ذهبي) -->
+              <circle cx="111" cy="55" r="2.2" fill="#eab308" />
+              <circle cx="108" cy="62" r="2.4" fill="#eab308" />
+              <circle cx="106" cy="69" r="2.6" fill="#eab308" />
+              <circle cx="106" cy="77" r="2.7" fill="#eab308" />
+              <circle cx="108" cy="85" r="2.7" fill="#eab308" />
+              <circle cx="111" cy="93" r="2.6" fill="#eab308" />
+              <circle cx="113" cy="101" r="2.4" fill="#eab308" />
+              <circle cx="112" cy="109" r="2.2" fill="#eab308" />
+              <circle cx="109" cy="116" r="1.9" fill="#eab308" />
+            </g>
+          </svg>
+
+          <!-- نص اللوجو والقوس الذهبي والشعار -->
+          <div class="text-center">
+            <h1 class="text-2xl sm:text-3xl font-black text-[#064e3b] leading-tight tracking-tight">
+              مركز الخالد
+              <span class="block text-xl sm:text-2xl font-extrabold text-[#0f766e] mt-0.5">للعلاج الطبيعي</span>
+            </h1>
+
+            <!-- القوس الذهبي الرفيع أسفل اسم المركز -->
+            <svg class="w-48 sm:w-56 h-3.5 mx-auto my-1.5" viewBox="0 0 220 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 12C68 2 152 2 214 12C152 6 68 6 6 12Z" fill="#f59e0b" />
+            </svg>
+
+            <p class="text-sm sm:text-base font-bold text-[#064e3b]">
+              حركة أفضل .. لحياة أفضل
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة إبراز اسم الدكتورة هدير أحمد أنور -->
+      <div class="doctor-badge inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 px-5 py-2.5 rounded-2xl mt-1">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#064e3b] text-amber-300 text-xs font-bold shadow-sm">
+          <!-- أيقونة طبية -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </span>
+        <div class="text-center sm:text-right">
+          <span class="text-xs font-bold text-[#92400e] block sm:inline">إشراف / </span>
+          <span class="text-base sm:text-lg font-extrabold text-[#064e3b]">الدكتورة هدير أحمد أنور</span>
+          <span class="block sm:inline text-xs sm:text-sm font-bold text-[#0f766e] sm:mr-1">— أخصائية علاج طبيعي</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- جسم النموذج التفاعلي -->
+    <div class="p-5 sm:p-8">
+      
+      <!-- رسالة تنبيه داخل الصفحة بدل alert() -->
+      <div id="validationAlert" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-bold flex items-center gap-2.5 animate-fade-up" role="alert">
+        <span class="text-lg">⚠️</span>
+        <span id="validationAlertText">يرجى اختيار تقييمك بالنجوم أولاً قبل الإرسال.</span>
+      </div>
+
+      <form id="reviewForm" novalidate>
+        <!-- 1. التقييم بالنجوم -->
+        <div class="mb-6">
+          <label class="block text-base font-extrabold text-[#064e3b] mb-2.5 text-center">
+            كيف كانت تجربتك العلاجية معنا؟
+          </label>
+          
+          <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl py-4 px-3 flex flex-col items-center">
+            <div class="flex items-center justify-center gap-2 sm:gap-3" dir="ltr" role="group" aria-label="تقييم من 1 إلى 5 نجوم">
+              <button type="button" class="star-btn text-4xl sm:text-5xl focus:outline-none" data-value="1" aria-label="نجمة واحدة">★</button>
+              <button type="button" class="star-btn text-4xl sm:text-5xl focus:outline-none" data-value="2" aria-label="نجمتان">★</button>
+              <button type="button" class="star-btn text-4xl sm:text-5xl focus:outline-none" data-value="3" aria-label="3 نجوم">★</button>
+              <button type="button" class="star-btn text-4xl sm:text-5xl focus:outline-none" data-value="4" aria-label="4 نجوم">★</button>
+              <button type="button" class="star-btn text-4xl sm:text-5xl focus:outline-none" data-value="5" aria-label="5 نجوم">★</button>
+            </div>
+            <p id="ratingDescription" class="mt-2.5 text-sm font-bold text-[#b45309] min-h-[22px] text-center">
+              اضغط على النجوم لتحديد مستوى رضاك
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. اختيار القسم أو الخدمة -->
+        <div class="mb-6">
+          <label class="block text-sm sm:text-base font-extrabold text-[#064e3b] mb-2.5">
+            القسم أو الخدمة التي تلقيتها في المركز
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="servicesContainer">
+            <button type="button" class="service-chip rounded-2xl py-3 px-4 text-sm font-bold text-slate-700 flex items-center justify-center gap-2" data-service="علاج آلام الظهر والرقبة">
+              <span>🩺</span>
+              <span>علاج آلام الظهر والرقبة</span>
+            </button>
+            <button type="button" class="service-chip rounded-2xl py-3 px-4 text-sm font-bold text-slate-700 flex items-center justify-center gap-2" data-service="علاج العمود الفقري">
+              <span>🦴</span>
+              <span>علاج العمود الفقري</span>
+            </button>
+            <button type="button" class="service-chip rounded-2xl py-3 px-4 text-sm font-bold text-slate-700 flex items-center justify-center gap-2" data-service="علاج آلام المفاصل">
+              <span>🦵</span>
+              <span>علاج آلام المفاصل</span>
+            </button>
+            <button type="button" class="service-chip rounded-2xl py-3 px-4 text-sm font-bold text-slate-700 flex items-center justify-center gap-2" data-service="التأهيل بعد الإصابات">
+              <span>🏃‍♂️</span>
+              <span>التأهيل بعد الإصابات</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. اسم المريض (اختياري) -->
+        <div class="mb-5">
+          <label for="patientName" class="block text-sm sm:text-base font-extrabold text-[#064e3b] mb-2">
+            الاسم الكريم <span class="text-xs font-semibold text-slate-400">(اختياري)</span>
+          </label>
+          <input
+            type="text"
+            id="patientName"
+            placeholder="أدخل اسمك هنا..."
+            class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#14b8a6] focus:ring-4 focus:ring-teal-500/15 outline-none transition"
+          />
+        </div>
+
+        <!-- 4. رأي أو ملاحظات المريض -->
+        <div class="mb-6">
+          <label for="patientComment" class="block text-sm sm:text-base font-extrabold text-[#064e3b] mb-2">
+            رأيك وملاحظاتك تهمنا
+          </label>
+          <textarea
+            id="patientComment"
+            rows="3"
+            placeholder="شاركنا تجربتك مع جلسات العلاج الطبيعي ونسبة التحسن ومستوى الرعاية..."
+            class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#14b8a6] focus:ring-4 focus:ring-teal-500/15 outline-none transition resize-y"
+          ></textarea>
+        </div>
+
+        <!-- 5. أزرار الإرسال والتقييم -->
+        <div class="space-y-3">
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-[#064e3b] to-[#0f766e] hover:from-[#053e2f] hover:to-[#0d655e] text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-900/20 hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <!-- أيقونة واتساب SVG -->
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418C8.436 21.466 10.158 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+            <span>إرسال التقييم عبر واتساب</span>
+          </button>
+
+          <a
+            id="googleMapsBtn"
+            href="https://www.google.com/maps/search/?api=1&query=مركز+الخالد+للعلاج+الطبيعي"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-5 rounded-2xl bg-white hover:bg-amber-50/70 text-[#064e3b] border-2 border-[#eab308] font-bold text-sm sm:text-base transition flex items-center justify-center gap-2"
+          >
+            <span>⭐</span>
+            <span>تقييم المركز على خرائط جوجل (Google Maps)</span>
+          </a>
+        </div>
+      </form>
+
+      <!-- شاشة التأكيد بعد الإرسال -->
+      <div id="thankYouScreen" class="hidden text-center py-6 px-2 animate-fade-up">
+        <div class="w-20 h-20 rounded-full bg-emerald-100 text-[#064e3b] flex items-center justify-center mx-auto mb-4 shadow-inner">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <h2 class="text-2xl font-black text-[#064e3b] mb-2">
+          شكراً لثقتك بنا!
+        </h2>
+        <p id="confirmationSummary" class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-6">
+          تم تجهيز تقييمك وإرساله إلى واتساب مركز الخالد للعلاج الطبيعي بإشراف الدكتورة هدير أحمد أنور.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            id="reopenWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm sm:text-base shadow-md transition inline-flex items-center justify-center gap-2"
+          >
+            <span>إعادة فتح واتساب</span>
+          </a>
+
+          <button
+            type="button"
+            id="newReviewBtn"
+            class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-sm sm:text-base transition cursor-pointer"
+          >
+            إضافة تقييم جديد
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="bg-gradient-to-l from-[#064e3b] to-[#0f766e] text-white py-4 px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#eab308] inline-block"></span>
+        <span class="text-sm sm:text-base font-bold text-amber-200">
+          معاً.. نحو حياة خالية من الألم
+        </span>
+      </div>
+
+      <a
+        href="tel:01060793971"
+        dir="ltr"
+        class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold text-white transition"
+      >
+        <span>📞</span>
+        <span>01060793971</span>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    // إعدادات المركز الأساسية
+    const CLINIC_CONFIG = {
+      whatsappNumber: '201060793971', // الرقم الدولي المقابل لـ 01060793971
+      clinicName: 'مركز الخالد للعلاج الطبيعي',
+      doctorName: 'الدكتورة هدير أحمد أنور - أخصائية علاج طبيعي'
+    };
+
+    // أوصاف التقييم حسب عدد النجوم
+    const RATING_LABELS = {
+      1: '1/5 — غير راضٍ (نعتذر لك وسنعمل على تحسين الخدمة)',
+      2: '2/5 — مقبول (نرحب بملاحظاتك للتطوير المستمر)',
+      3: '3/5 — جيد (نشكرك على مشاركة رأيك معنا)',
+      4: '4/5 — جيد جداً (سعداء بتحسن حالتك الصحية)',
+      5: '5/5 — ممتاز (نفخر بثقتك ونتمنى لك دوام العافية!)'
+    };
+
+    // عناصر الواجهة
+    const starButtons = document.querySelectorAll('.star-btn');
+    const ratingDescription = document.getElementById('ratingDescription');
+    const serviceChips = document.querySelectorAll('.service-chip');
+    const reviewForm = document.getElementById('reviewForm');
+    const thankYouScreen = document.getElementById('thankYouScreen');
+    const confirmationSummary = document.getElementById('confirmationSummary');
+    const reopenWhatsappBtn = document.getElementById('reopenWhatsappBtn');
+    const newReviewBtn = document.getElementById('newReviewBtn');
+    const validationAlert = document.getElementById('validationAlert');
+
+    let selectedRating = 0;
+    let selectedService = '';
+
+    // منطق اختيار النجوم
+    starButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedRating = parseInt(btn.getAttribute('data-value'), 10);
+        validationAlert.classList.add('hidden');
+
+        starButtons.forEach((star) => {
+          const val = parseInt(star.getAttribute('data-value'), 10);
+          star.classList.toggle('active', val <= selectedRating);
+        });
+
+        ratingDescription.textContent = RATING_LABELS[selectedRating];
+      });
+    });
+
+    // منطق اختيار القسم / الخدمة
+    serviceChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const isAlreadySelected = chip.classList.contains('selected');
+        serviceChips.forEach((c) => c.classList.remove('selected'));
+
+        if (!isAlreadySelected) {
+          chip.classList.add('selected');
+          selectedService = chip.getAttribute('data-service');
+        } else {
+          selectedService = '';
+        }
+      });
+    });
+
+    // إرسال التقييم وتكوين رسالة واتساب
+    reviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (selectedRating === 0) {
+        validationAlert.classList.remove('hidden');
+        validationAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const patientName = document.getElementById('patientName').value.trim() || 'مريض بالمركز';
+      const patientComment = document.getElementById('patientComment').value.trim() || 'لا توجد ملاحظات إضافية';
+      const serviceText = selectedService || 'غير محدد';
+      const starsVisual = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+
+      const whatsappMessage =
+        `*تقييم جديد - ${CLINIC_CONFIG.clinicName}*\n` +
+        `👩‍⚕️ *إشراف:* ${CLINIC_CONFIG.doctorName}\n` +
+        `────────────────────\n` +
+        `👤 *الاسم:* ${patientName}\n` +
+        `⭐ *التقييم:* (${selectedRating}/5) ${starsVisual}\n` +
+        `🩺 *القسم/الخدمة:* ${serviceText}\n` +
+        `💬 *الملاحظات:* ${patientComment}\n` +
+        `────────────────────\n` +
+        `_معاً.. نحو حياة خالية من الألم_`;
+
+      const whatsappUrl = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+      // تحديث شاشة التأكيد
+      reopenWhatsappBtn.href = whatsappUrl;
+      confirmationSummary.textContent = `تم تسجيل تقييمك (${selectedRating} من 5 نجوم) لـ ${CLINIC_CONFIG.clinicName} بإشراف الدكتورة هدير أحمد أنور، وتجهيز الرسالة لإرسالها عبر واتساب.`;
+
+      reviewForm.classList.add('hidden');
+      thankYouScreen.classList.remove('hidden');
+
+      // فتح رابط واتساب مباشرة
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // إعادة تعيين النموذج لإضافة تقييم جديد
+    newReviewBtn.addEventListener('click', () => {
+      selectedRating = 0;
+      selectedService = '';
+      starButtons.forEach((s) => s.classList.remove('active'));
+      serviceChips.forEach((c) => c.classList.remove('selected'));
+      ratingDescription.textContent = 'اضغط على النجوم لتحديد مستوى رضاك';
+      validationAlert.classList.add('hidden');
+      reviewForm.reset();
+
+      thankYouScreen.classList.add('hidden');
+      reviewForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
